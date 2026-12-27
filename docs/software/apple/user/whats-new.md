@@ -9,10 +9,61 @@ sidebar_position: 0
 Recent user-facing changes from roughly the last 12 months. Newest at the top.
 
 <!-- INDEX_WHATS_NEW_START -->
+**Dec 2026** — [Settings](settings.md#app-updates) — On iPhone and iPad, the app says when a newer version is on the App Store, with its release notes and an **Update** button, and Settings shows an **Update Available** row while that update is waiting.
+
+**Dec 2026** — [Nodes](nodes.md#air-quality) — The AQI, IAQ and VOC index show as square tiles with a bar and a dot at the value, in node details and in the Telemetry widget, which now includes the AQI and VOC index. Air quality lists the indexes first, then CO2, then the particulate readings. Where an index is available, the raw readings behind it are hidden by default: the particulate readings behind the AQI in the widget and the Air Quality log, and gas resistance behind the IAQ in the widget.
+
+**Dec 2026** — [Firmware Updates](firmware.md) — Firmware and bootloader downloads try again when the connection drops or times out, instead of failing the update.
+
+**Dec 2026** — [Firmware Updates](firmware.md#over-bluetooth) — Many nRF52 radios can upgrade to the Meshtastic bootloader over Bluetooth, no cable needed, with **Update Bootloader - Bluetooth**.
+
+**Dec 2026** — [Firmware Updates](firmware.md) — nRF52 updates warn about an outdated bootloader before starting, and a Bluetooth update that fails to start offers **Update over USB Instead** when the release has a `.uf2` build for the radio.
+
+**Dec 2026** — [Firmware Updates](firmware.md) — ESP32 updates over Wi-Fi retry the connection to the radio instead of failing on the first refusal, and find the radio again if it comes back at a new address.
+
+**Dec 2026** — [Firmware Updates](firmware.md) — ESP32 Bluetooth updates keep looking for the radio for up to a few minutes after it restarts into update mode, and **Try Again** now reconnects to the radio first so the update can start over.
+
+**Dec 2026** — [Firmware Updates](firmware.md) — An nRF52 Bluetooth update that can't find the radio after it restarts into its bootloader now waits longer and tries again on its own, instead of failing.
+
+**Dec 2026** — [Settings](settings.md#lora) — Changing the region, preset or bandwidth sets the frequency slot back to the default, so the radio is never left on a slot the new setting doesn't have.
+
 <!-- Add new entries at the top. Format:
 **Month YYYY** — [Page title](../relative/path.md) — One sentence describing what changed or why it matters.
 Show roughly the last 12 months of changes; archive entries older than a year by removing them.
 -->
+**Dec 2026** — [Nodes](nodes.md#print-a-contact-as-a-name-tag) — The connected radio can print a Scan to Connect label for its case: scanning it opens the connect prompt on another phone, with the pairing PIN when a Bluetooth radio uses a fixed one.
+
+**Dec 2026** — [Nodes](nodes.md#print-a-contact-as-a-name-tag) — Name tags and channel labels also print on a Niimbot B1, on 50 × 30 mm labels.
+
+**Nov 2026** — [Getting Started](getting-started.md#step-3-set-up-your-radio) — Once a radio has a region, the rows on the Connect screen and in Settings read **Edit Radio Settings** instead of **Set Up Radio**, and open the same steps.
+
+**Nov 2026** — [Firmware Updates](firmware.md#checking-for-updates) — The Firmware Updates page opens with the same radio card as the update screen, with **Update** when a newer stable release is out. The radio's technical details are under **Advanced**.
+
+**Nov 2026** — [Firmware Updates](firmware.md#installing-an-update) — The USB firmware update, the nRF52 bootloader update and factory erase use the same screen as the Bluetooth update: the radio's picture and name, then numbered steps.
+
+**Nov 2026** — [Firmware Updates](firmware.md#checking-for-updates) — When a new stable firmware is out for the connected radio, **Update** on the Connect screen downloads it and opens the update screen.
+
+**Nov 2026** — [Bluetooth](bluetooth.md#widgets-and-controls) — Every widget has settings in Edit Widget: the Mesh Status readings, a channel or direct messages and unread only for Messages, online or favorite nodes on the Node Map, and a minimum number of hops for Trace Route. The small widgets fit more in, the small maps fill the widget, and the small Telemetry widget can show up to 12 readings.
+
+**Nov 2026** — [Cinema](cinema.md#control-panel) — On Apple Vision Pro, the Cinema's ham shack is fuller: many more radios on the operating desk, a soldering bench, a rack with a repeater and an amplifier, an old tube receiver under the window, and more of the app's radios around the room.
+
+**Nov 2026** — [Settings](settings.md#channels) — A channel anyone can decrypt never shares a precise location, including one added from a QR code or link that asked for it, and a channel on the full length default key no longer offers Precise Location.
+
+
+**Nov 2026** — [Map](map.md#weather-radar-on-the-spatial-map-apple-vision-pro) — On Apple Vision Pro the weather radar floats over the 3D map's terrain as soft cloud with a shadow on the ground, and shows over the real terrain out the windows of the Cinema's fire lookout, castle, lighthouse, rooftop and sky deck.
+
+
+**Nov 2026** — [Bluetooth](bluetooth.md#widgets-and-controls) — A new Telemetry widget shows a node's environment, air quality and power readings on the Home Screen, in the same tiles as the node's details. It shows every reading the node reports, less any you hide; the large size shows four at a time with a button to see the rest.
+
+**Nov 2026** — [Bluetooth](bluetooth.md#widgets-and-controls) — The Node Map and Trace Route widgets come in the extra large portrait size on iPhone with iOS 27 and on Apple Vision Pro, with a tall map; the trace route one also shows both hop chains.
+
+**Nov 2026** — [Cinema](cinema.md#lighthouse) — On Apple Vision Pro, the cinema can be set in a lighthouse's lantern room over the sea, standing on a real headland from the downloaded terrain, turned to face the open water.
+
+**Nov 2026** — [Cinema](cinema.md#sky-deck) — On Apple Vision Pro, the cinema can be set in a glass-floored sky deck hung off one of the tallest real towers in your downloaded map, looking straight down at the city.
+
+**Nov 2026** — [Cinema](cinema.md#city-rooftop) — On Apple Vision Pro, the cinema can be set on the roof deck of a tall downtown building at sunset, standing on one of the tallest real buildings in your downloaded map, with the city round it.
+
+**Nov 2026** — [Cinema](cinema.md#space-station) — On Apple Vision Pro, the cinema can be set in a space station module, with Earth through the cupola's windows overhead, drifting by as the station flies, by day or by night with its city lights, at up to ten times real speed.
 
 **Nov 2026** — [Cinema](cinema.md#castle-tower) — On Apple Vision Pro, the cinema can be set on top of a medieval castle tower, in gray or pink stone, on the same summits as the fire lookout, with its boards as scrolls you can roll up to see the view behind them.
 
