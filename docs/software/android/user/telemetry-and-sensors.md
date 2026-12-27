@@ -1,7 +1,7 @@
 ---
 title: Telemetry & Sensors
 sidebar_position: 9
-last_updated: 2026-10-21
+last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
 parent: User Guide
 ---
@@ -42,7 +42,7 @@ Supported environmental sensors:
 |--------|--------|-------|
 | BME680 | Gas Resistance / IAQ | Volatile organic compounds |
 | PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics) |
-| SEN55 | PM, Temp, Humidity | Multi-sensor. Its NOx and VOC indices are recorded and included in a CSV export, but are not shown as cards or charts |
+| SEN55 | PM, VOC, NOx, Temp, Humidity | Multi-sensor. Its VOC and NOx indexes show as cards and chart series |
 | SEN6x | PM, CO₂, Temp, Humidity | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
 
 ### Soil
@@ -88,7 +88,7 @@ Nodes with INA-series power sensors can report:
 | Voltage | Per-channel voltage reading |
 | Current | Per-channel current draw, in mA |
 
-The node detail screen shows read-only cards for channels 1 to 3. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
 
 Useful for monitoring solar charging or battery health on remote nodes.
 
@@ -121,6 +121,8 @@ Nodes with particulate matter or CO₂ sensors report air quality data:
 | PM1.0 | µg/m³ | Ultrafine particulate matter |
 | PM2.5 | µg/m³ | Fine particulate matter |
 | PM10 | µg/m³ | Coarse particulate matter |
+| VOC Index | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
+| NOx Index | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x |
 | CO₂ | ppm | Carbon dioxide concentration |
 
 CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
