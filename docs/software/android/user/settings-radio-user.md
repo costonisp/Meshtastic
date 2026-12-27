@@ -1,7 +1,7 @@
 ---
 title: Settings — Radio & User
 sidebar_position: 7
-last_updated: 2026-10-24
+last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 parent: User Guide
 ---
@@ -42,7 +42,7 @@ On **Settings → User**. The screen also shows the read-only **Node ID** and **
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off |
+| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off |
 | Long Name | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes.md#display-names) | Set by the firmware |
 | Short Name | Up to four characters | Set by the firmware |
 | Status Message | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise | Empty |
@@ -70,14 +70,16 @@ On **Settings → Device configuration → Device**. These settings set the node
 | Double Tap as Button | Treat a double tap on a supported accelerometer as a button press | Off |
 | Node Info Broadcast Interval | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours | 3 hours |
 | Rebroadcast Mode | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles | All |
-| Time Zone | POSIX time-zone string for dates on the node's screen and in its log. **Use phone time zone** fills it from this phone, and the **✕** clears it | Empty |
+| Time Zone | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it | Empty |
 | Triple Click Ad Hoc Ping | Send a position on the primary channel when the user button is triple-clicked | On |
 
 ## LoRa Config
 
 On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
 
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
+:::info[Important]
+Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
+:::
 
 | Setting | Description | Default |
 |---------|-------------|---------|
@@ -97,6 +99,7 @@ On **Settings → LoRa**. These settings decide where and how the node transmits
 | Spread Factor | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead | From preset |
 | Transmit Enabled | Turning this off makes the node receive-only | On |
 | Transmit Power | In dBm. 0 uses the highest power legal for the region, which suits most nodes | 0 (region max) |
+| Transparent Mode | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections.md#transparent-mode) | Off |
 | Use Preset | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset | On |
 
 The preset list is also filtered to what your region legally permits, so a preset allowed in one
@@ -161,13 +164,15 @@ On **Settings → Device configuration → Display**. These control the **node's
 | Setting | Description | Default |
 |---------|-------------|---------|
 | 12 Hour Clock | Show the node's clock as 12-hour rather than 24-hour | Off |
-| Always point north | Locks the compass rose north-up instead of rotating it with your heading. Independent of **Compass Orientation** — neither replaces the other | Off |
+| Always point north | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off |
 | Bold Heading | Draw the screen's heading text in bold | Off |
 | Carousel Interval | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes | Unset |
 | Compass Orientation | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant | 0° |
 | Display Mode | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays** | Default, or color on nodes with a color screen |
 | Display Units | **Metric** or **Imperial** on the node's screen | Metric |
 | Flip Screen | Flip the display for an inverted mounting | Off |
+| Long Node Names | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later | Off |
+| Message Bubbles | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later | On for a color screen 200 pixels or larger, otherwise Off |
 | OLED Type | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated** | Detect Automatically |
 | Screen on for | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On** | 10 minutes |
 | Wake Screen on tap or motion | Light the screen when the node is tapped or moved. Needs an accelerometer | Off |
@@ -179,7 +184,7 @@ On **Settings → Device configuration → Position**. These settings decide whe
 | Setting | Description | Default |
 |---------|-------------|---------|
 | Broadcast Interval | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours | 1 hour |
-| Fixed Position | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from current phone location** fills them in | Off |
+| Fixed Position | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value | 0 |
 | GPS Mode | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on | Depends on the hardware |
 | Minimum Distance | In meters. With **Smart Position** on, how far you must move before a broadcast is considered | 100 m |
@@ -196,11 +201,11 @@ On **Settings → Device configuration → Power**. These settings trade battery
 |---------|-------------|---------|
 | ADC multiplier override | Turn on a manual correction for battery-voltage readings | Off |
 | ADC Override | The correction factor itself, shown only while the override is on | — |
-| Battery INA_2XX I2C address | Address of an external INA-series power sensor, if fitted | 0 |
-| Minimum wake time | The shortest time the node stays awake once woken | 10 seconds |
+| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted | 0 |
+| Minimum Wake Time | The shortest time the node stays awake once woken | 10 seconds |
 | Power Saving | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off |
 | Shutdown on Power Loss | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30 | Unset |
-| Super deep sleep duration | How long the deepest sleep state lasts | — |
+| Super Deep Sleep Duration | How long the deepest sleep state lasts | — |
 | Wait for Bluetooth Duration | How long to wait for a phone to connect before sleeping | 1 minute |
 
 ## Network Config
@@ -208,7 +213,9 @@ On **Settings → Device configuration → Power**. These settings trade battery
 On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
 on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
 
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections.md) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+:::warning
+Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections.md) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+:::
 
 | Setting | Description | Default |
 |---------|-------------|---------|
@@ -231,8 +238,8 @@ On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
 | Setting | Description | Default |
 |---------|-------------|---------|
 | Bluetooth Enabled | Turn the node's Bluetooth on or off | On, except on some nodes with a color screen |
-| Fixed Pin | PIN code for pairing, used with `FIXED_PIN`. Must be **exactly six digits** — the field rejects anything else | 123456 |
-| Pairing Mode | Listed by firmware name: `RANDOM_PIN`, `FIXED_PIN`, or `NO_PIN` | `RANDOM_PIN` on nodes with a screen, `FIXED_PIN` on nodes without one |
+| Fixed Pin | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456 |
+| Pairing Mode | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)** | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
 
 ## Security Config
 
@@ -244,7 +251,7 @@ On **Settings → Security**. The screen is grouped into cards: **Packet authent
 | Backup Keys | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app | — |
 | Debug Logs | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth | Off |
 | Delete Key Backup | Remove the stored key backup from this phone | — |
-| Managed Device | Locks the whole Configuration list, not just channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** is set | Off |
+| Managed Device | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off |
 | Private Key | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it | Generated by the node |
 | Protection level | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation | Compatible |
 | Public Key | Your node's public key (read-only) | Derived from the private key |
@@ -257,8 +264,10 @@ On **Settings → Security**. The screen is grouped into cards: **Packet authent
 Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
 supporting firmware; the row doesn't appear otherwise.
 
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
+:::warning
+There is no passphrase recovery. Losing it means erasing the device to get it
+back, which destroys its keys, channels and settings.
+:::
 
 Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
 (SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.

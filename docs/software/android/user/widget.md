@@ -1,19 +1,20 @@
 ---
 title: Home Screen Widget
 sidebar_position: 20
-last_updated: 2026-11-04
-description: Add Meshtastic home screen widgets to glance at your connected node's local stats, or keep an eye on one node you pick, without opening the app.
+last_updated: 2026-11-20
+description: Add Meshtastic home screen widgets to glance at your connected node's local stats, keep an eye on one node you pick, or read one node's sensors, without opening the app.
 parent: User Guide
 ---
 
 # Home Screen Widget
 
-On Android, Meshtastic provides two home screen **widgets**:
+On Android, Meshtastic provides three home screen **widgets**:
 
 - **Meshtastic** shows live local statistics from your connected node.
 - **Node Tracker** follows one node you choose: its battery, signal, when it was last heard, how many hops away it is, and how far it is from your connected node.
+- **Telemetry** shows one node's environment, air quality and power readings as tiles.
 
-You can place as many of each as you like. Each Node Tracker remembers its own node.
+You can place as many of each as you like. Each Node Tracker and Telemetry widget remembers its own node.
 
 ## Local Stats
 
@@ -37,7 +38,9 @@ The widget shows as many of those as its size holds, in that order, so a small w
 
 Tap the widget to open the app, or use its refresh control to request fresh stats.
 
-> ℹ️ **Note:** The values reflect the connected node. If the node disconnects, the widget replaces the stats with a status line: **Disconnected**, **Connecting**, or **Device sleeping**. It does not keep the last-known numbers on screen.
+:::note
+The values reflect the connected node. If the node disconnects, the widget replaces the stats with a status line: **Disconnected**, **Connecting**, or **Device sleeping**. It does not keep the last-known numbers on screen.
+:::
 
 ## Node Tracker
 
@@ -61,17 +64,42 @@ After you disconnect from your node in the app, the widget keeps the tracked nod
 
 If your node list does not include the node you picked, because you removed it or connected to a different node, the widget says **Node not found**. Tap it to choose another node.
 
+## Telemetry
+
+The **Telemetry** widget shows one node's sensor readings as tiles, the same tiles the node's details show, with the same units and precision:
+
+- **Environment**: temperature, humidity, pressure, dew point, IAQ, gas resistance, light, wind, rain, soil temperature, soil moisture, radiation and weight
+- **Air quality**: AQI, VOC index, NOx index, CO₂, PM2.5, PM1.0 and PM10
+- **Power**: voltage and current for each channel, named with the labels you gave the channels
+
+The humidity tile also shows the dew point under the percentage when the node reports both temperature and humidity.
+
+The AQI, VOC, NOx and IAQ tiles show the band name and a gradient bar with a dot at the value. The AQI is worked out from the node's PM2.5 readings and shows only while it is current; when it lapses, the widget redraws within a few minutes and its tile goes.
+
+It shows every reading the node reports, in that order, and you can hide any of them. While an index shows, the raw readings it comes from are left out: PM1.0, PM2.5 and PM10 behind the AQI, and gas resistance behind IAQ. Turn on **Raw readings** in the setup screen to show them too. The node's chip sits beside the readings, and the line under them says when the newest reading arrived.
+
+- A widget narrower than two columns shows the first reading.
+- A widget under two rows tall shows the first readings in a row: two up to three columns wide, four from four columns.
+- A widget at least two columns by two rows shows four at a time in a grid. With more than four readings, tap the page button in its corner, such as **1/2**, to see the next four.
+
+A reading the node has stopped sending shows a dash, while a reading of zero shows 0. Once the newest reading is more than two hours old, the line under the tiles says **Over 2 hours old**. The age comes from the app's packet log, so with logging turned off the widget can't tell when a reading arrived: it shows no age, and says **Over 2 hours old** only once the node itself has not been heard for two hours.
+
+The widget shows readings the app has already saved, so it works with no radio connected, and it never sends anything over the mesh. Tap it to open the node's metrics in the app. If its node is no longer in your node list, it says **No node chosen. Tap to choose one.**, and tapping it opens the widget's setup screen, where **Change node** opens the node picker.
+
 ## Adding a Widget
 
 1. Touch & hold an empty area of your Android home screen.
 2. Tap **Widgets**, then find **Meshtastic** in the list.
-3. Drag the **Meshtastic** (local stats) or **Node Tracker** widget to your home screen.
+3. Drag the **Meshtastic** (local stats), **Node Tracker** or **Telemetry** widget to your home screen.
 4. For a Node Tracker, pick the node to follow. Your favorites are listed first, then the most recently heard nodes; type in the search field to filter by name or node ID. Backing out without picking cancels the widget.
-5. Resize it as needed — the layout adapts to the available space.
+5. For a Telemetry widget, the setup screen starts on your connected node when it reports any of these readings. Tap **Change node** to pick another; only nodes that have sent environment, air quality or power readings are listed, and the search field filters them by name or node ID. Turn off any reading you don't want, then tap **Save**.
+6. Resize it as needed — the layout adapts to the available space.
 
-To track a different node later, touch & hold the Node Tracker and choose the widget's settings or reconfigure option. The exact wording depends on your launcher.
+To track a different node or change the readings later, touch & hold the widget and choose the widget's settings or reconfigure option. The exact wording depends on your launcher.
 
-> ℹ️ **Note:** The widgets are Android-only. They are not available in the desktop app.
+:::note
+The widgets are Android-only. They are not available in the desktop app.
+:::
 
 ## Related Topics
 
